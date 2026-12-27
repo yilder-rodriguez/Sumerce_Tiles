@@ -118,5 +118,185 @@
     "nivel": "suave",
     "dato": "La Candelaria es el centro histórico de Bogotá.",
     "foto": "foto.jpg"
+  },
+  {
+    "id": "nuestra_cancion",
+    "titulo": "Nuestra Canción",
+    "artista": "Monsieur Periné",
+    "lugar": "Bogotá",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "Bogotá queda a unos 2.600 metros de altura.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "mr_trance",
+    "titulo": "Mr. Trance",
+    "artista": "Esteman",
+    "lugar": "Bogotá",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "Los domingos, la ciclovía llena de bicicletas las calles de Bogotá.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "piensa_en_mi",
+    "titulo": "Piensa en Mí",
+    "artista": "Daniela Spalla y Esteman",
+    "lugar": "Bogotá",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "En Bogotá está el Museo del Oro, con miles de piezas prehispánicas.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "la_mujer_que_bota_fuego",
+    "titulo": "La Mujer que Bota Fuego",
+    "artista": "Manuel Medrano",
+    "lugar": "Cartagena",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "Los balcones de Cartagena se llenan de flores todo el año.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "como_hacer_para_olvidarte",
+    "titulo": "Cómo Hacer para Olvidarte",
+    "artista": "Manuel Medrano",
+    "lugar": "Cartagena",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "La catedral de Cartagena está en pleno centro amurallado.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "si_pudiera",
+    "titulo": "Si Pudiera",
+    "artista": "Manuel Medrano",
+    "lugar": "Cartagena",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "Getsemaní es uno de los barrios más coloridos de Cartagena.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "afuera_del_planeta",
+    "titulo": "Afuera del Planeta",
+    "artista": "Manuel Medrano",
+    "lugar": "Cartagena",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "La Torre del Reloj es la entrada más famosa al centro de Cartagena.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "de_millon_a_cero",
+    "titulo": "De Millón a Cero",
+    "artista": "Kaleth Morales",
+    "lugar": "Santa Marta",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "Cerca de Santa Marta está el Parque Tayrona, donde la selva llega al mar.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "derrotado_en_el_dolor",
+    "titulo": "Derrotado en el Dolor",
+    "artista": "Kaleth Morales",
+    "lugar": "Santa Marta",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "La Sierra Nevada de Santa Marta es la montaña costera más alta del mundo.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "siete_palabras",
+    "titulo": "Siete Palabras",
+    "artista": "Kaleth Morales y Juank Ricardo",
+    "lugar": "Santa Marta",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "En la Sierra Nevada viven los pueblos kogui, arhuaco, wiwa y kankuamo.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "vivo_en_el_limbo",
+    "titulo": "Vivo en el Limbo",
+    "artista": "Kaleth Morales",
+    "lugar": "Valledupar",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "Por Valledupar pasa el río Guatapurí, que baja de la Sierra Nevada.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "obsesion",
+    "titulo": "Obsesión",
+    "artista": "Peter Manjarrés y Sergio Luis Rodríguez",
+    "lugar": "Santa Marta",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "Santa Marta fue fundada en 1525.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "el_santo_cachon",
+    "titulo": "El Santo Cachón",
+    "artista": "Los Embajadores Vallenatos",
+    "lugar": "Santa Marta",
+    "categoria": "colombiana",
+    "nivel": "duro",
+    "dato": "Simón Bolívar murió en Santa Marta, en la Quinta de San Pedro Alejandrino.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "bohemio_y_galan",
+    "titulo": "Bohemio y Galán",
+    "artista": "Fernando Burbano",
+    "lugar": "Cali",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "La Ermita, a la orilla del río Cali, es un símbolo de la ciudad.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "contigo",
+    "titulo": "Contigo",
+    "artista": "Los Panchos",
+    "lugar": "Ciudad de México",
+    "categoria": "internacional",
+    "nivel": "suave",
+    "dato": "El Palacio de Bellas Artes es uno de los edificios más queridos de México.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "la_gloria_eres_tu",
+    "titulo": "La Gloria Eres Tú",
+    "artista": "Los Tres Diamantes",
+    "lugar": "La Habana",
+    "categoria": "internacional",
+    "nivel": "suave",
+    "dato": "Este bolero lo compuso el cubano José Antonio Méndez.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "lava",
+    "titulo": "Lava",
+    "artista": "Versión en español",
+    "lugar": "Hawái",
+    "categoria": "internacional",
+    "nivel": "suave",
+    "dato": "Las islas de Hawái nacieron de volcanes en medio del Pacífico.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "super_jon_z",
+    "titulo": "Super Jon-Z",
+    "artista": "Jon Z",
+    "lugar": "San Juan",
+    "categoria": "internacional",
+    "nivel": "duro",
+    "dato": "San Juan es la capital de Puerto Rico.",
+    "foto": "foto.jpg"
   }
 ]

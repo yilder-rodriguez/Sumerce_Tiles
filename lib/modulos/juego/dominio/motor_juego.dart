@@ -10,10 +10,11 @@ enum ResultadoToque { ignorado, perfecto, bien, fallo }
 /// La cancion se repite sin fin, cada vez mas rapida. Se pierde al tocar otro
 /// carril o al dejar pasar una ficha.
 class MotorJuego {
-  MotorJuego({required this.fichas, required this.tiempoVisible})
-      : _maximo = fichas.fold(0, (suma, f) => suma + _valorCompleto(f));
+  MotorJuego({required List<Ficha> fichas, required this.tiempoVisible})
+      : _fichas = fichas,
+        _maximo = fichas.fold(0, (suma, f) => suma + _valorCompleto(f));
 
-  final List<Ficha> fichas;
+  List<Ficha> _fichas;
   final double tiempoVisible;
   final double _maximo;
 
@@ -25,6 +26,7 @@ class MotorJuego {
   Ficha? _sostenida;
 
   EstadoPartida get estado => _estado;
+  List<Ficha> get fichas => _fichas;
 
   /// Posicion de la ficha que toca ahora.
   int get siguiente => _siguiente;
@@ -59,8 +61,11 @@ class MotorJuego {
         tiempo >= fichas.last.fin + descansoVuelta;
   }
 
-  /// Vuelve a la primera ficha sin perder el puntaje ni la racha.
-  void empezarVuelta() {
+  /// Repite la cancion sin perder el puntaje ni la racha.
+  ///
+  /// Recibe las mismas [fichas], que pueden venir en otros carriles.
+  void empezarVuelta(List<Ficha> fichas) {
+    _fichas = fichas;
     _vuelta++;
     _siguiente = 0;
   }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +11,7 @@ import '../../canciones/canciones.dart';
 import '../../progreso/progreso.dart';
 import '../datos/repositorio_fichas.dart';
 import '../dominio/ficha.dart';
+import '../dominio/mezclador.dart';
 import '../dominio/motor_juego.dart';
 
 enum FaseJuego { cargando, error, conteo, jugando, pausa, perdida }
@@ -41,6 +43,7 @@ class JuegoControlador extends ChangeNotifier {
   final AjustesControlador _ajustes;
   final ProgresoControlador _progreso;
   final RepositorioFichas _repositorio;
+  final Random _azar = Random();
 
   /// Cambia en cada cuadro. Solo lo escucha el pintor de fichas.
   final ValueNotifier<double> tiempo = ValueNotifier(0);
@@ -79,7 +82,7 @@ class JuegoControlador extends ChangeNotifier {
 
   MotorJuego _nuevoMotor() {
     return MotorJuego(
-      fichas: _fichas,
+      fichas: mezclarCarriles(_fichas, _azar),
       tiempoVisible: cancion.nivel.tiempoVisible,
     );
   }
@@ -153,7 +156,7 @@ class JuegoControlador extends ChangeNotifier {
 
   /// La cancion se acabo: suena otra vez desde el principio y mas rapida.
   void _empezarVuelta() {
-    _motor.empezarVuelta();
+    _motor.empezarVuelta(mezclarCarriles(_fichas, _azar));
     _instantes.clear();
     _reloj = RelojCancion()..velocidad = _motor.velocidad;
     tiempo.value = 0;

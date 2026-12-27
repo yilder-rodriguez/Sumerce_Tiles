@@ -36,6 +36,24 @@ flutter:
     - assets/canciones/rojo_vivo/
     - assets/canciones/el_dia_que_me_quieras/
     - assets/canciones/solo_tu/
+    - assets/canciones/nuestra_cancion/
+    - assets/canciones/mr_trance/
+    - assets/canciones/piensa_en_mi/
+    - assets/canciones/la_mujer_que_bota_fuego/
+    - assets/canciones/como_hacer_para_olvidarte/
+    - assets/canciones/si_pudiera/
+    - assets/canciones/afuera_del_planeta/
+    - assets/canciones/de_millon_a_cero/
+    - assets/canciones/derrotado_en_el_dolor/
+    - assets/canciones/siete_palabras/
+    - assets/canciones/vivo_en_el_limbo/
+    - assets/canciones/obsesion/
+    - assets/canciones/el_santo_cachon/
+    - assets/canciones/bohemio_y_galan/
+    - assets/canciones/contigo/
+    - assets/canciones/la_gloria_eres_tu/
+    - assets/canciones/lava/
+    - assets/canciones/super_jon_z/
     - assets/insignias/
     - assets/marca/
     - assets/sonidos/

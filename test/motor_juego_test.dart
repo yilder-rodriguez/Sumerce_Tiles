@@ -35,7 +35,7 @@ void main() {
       for (final ficha in tres) {
         motor.tocar(ficha.carril, ficha.tiempo);
       }
-      motor.empezarVuelta();
+      motor.empezarVuelta(tres);
       expect(motor.puntaje, 3000 * vuelta);
       expect(motor.velocidad, greaterThan(anterior));
       anterior = motor.velocidad;

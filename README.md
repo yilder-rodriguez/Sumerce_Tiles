@@ -14,6 +14,21 @@ En computador se juega con **D F J K** o las flechas, y Esc o espacio para pausa
 
 En modo de desarrollo la web va más lenta. Para probarla fluida: `flutter run -d chrome --release`.
 
+## Compilar
+
+**Android**, en el computador:
+
+```bash
+bash preparar_android.sh   # solo la primera vez
+flutter build apk --release --target-platform android-arm64
+```
+
+**iPhone**, en GitHub: Actions > iPhone > Run workflow. Se descarga el archivo y se le pone la música, que no está en el repositorio:
+
+```bash
+python3 recursos/poner_musica.py ~/Descargas/sumerce-tiles-iphone.zip
+```
+
 ## Cómo está organizado
 
 Monolito modular por capas:

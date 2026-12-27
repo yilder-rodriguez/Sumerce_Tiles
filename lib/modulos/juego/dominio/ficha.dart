@@ -17,4 +17,9 @@ class Ficha {
 
   bool get esLarga => duracion > 0;
   double get fin => tiempo + duracion;
+
+  /// La misma ficha en otro carril.
+  Ficha enCarril(int carril) {
+    return Ficha(tiempo: tiempo, carril: carril, duracion: duracion);
+  }
 }

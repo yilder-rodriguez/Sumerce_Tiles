@@ -1,0 +1,47 @@
+# Compila Sumerce Tiles para iPhone en un Mac de GitHub.
+# Se corre a mano: Actions > iPhone > Run workflow.
+name: iPhone
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # La carpeta ios se crea aqui: solo un Mac la necesita.
+      - name: Preparar el proyecto de iPhone
+        run: |
+          flutter create --platforms=ios --org com.yilder --project-name sumerce_tiles .
+          rm -rf ios/Runner/Assets.xcassets/AppIcon.appiconset
+          cp -R recursos/ios/AppIcon.appiconset ios/Runner/Assets.xcassets/
+          plutil -replace CFBundleDisplayName -string "Sumerce Tiles" ios/Runner/Info.plist
+          flutter pub get
+
+      - name: Compilar
+        run: flutter build ios --release --no-codesign
+
+      - name: Empaquetar el .ipa
+        run: |
+          mkdir -p salida/Payload
+          cp -R build/ios/iphoneos/Runner.app salida/Payload/
+          cd salida
+          zip -qry sumerce_tiles_sin_musica.ipa Payload
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sumerce-tiles-iphone
+          path: salida/sumerce_tiles_sin_musica.ipa
+          if-no-files-found: error
+          retention-days: 7
