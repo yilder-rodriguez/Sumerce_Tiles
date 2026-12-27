@@ -1,0 +1,42 @@
+[
+  {
+    "id": "quedate",
+    "titulo": "Quédate",
+    "artista": "Manuel Medrano",
+    "lugar": "Cartagena",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "El centro amurallado de Cartagena es Patrimonio de la Humanidad.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "no_puedo",
+    "titulo": "No Puedo",
+    "artista": "Gonzalo Genek",
+    "lugar": "Lima",
+    "categoria": "internacional",
+    "nivel": "normal",
+    "dato": "A Lima también le dicen la Ciudad de los Reyes.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "noche_de_los_dos",
+    "titulo": "Noche de los Dos",
+    "artista": "Murder",
+    "lugar": "Lima",
+    "categoria": "internacional",
+    "nivel": "normal",
+    "dato": "Lima queda sobre acantilados, frente al océano Pacífico.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "al_mismo_tiempo",
+    "titulo": "Al Mismo Tiempo",
+    "artista": "Rauw Alejandro",
+    "lugar": "San Juan",
+    "categoria": "internacional",
+    "nivel": "duro",
+    "dato": "Las calles del Viejo San Juan son famosas por sus adoquines azulados.",
+    "foto": "foto.jpg"
+  }
+]

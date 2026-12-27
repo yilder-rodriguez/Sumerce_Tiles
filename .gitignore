@@ -1,0 +1,15 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+.vscode/
+*.iml
+build/
+coverage/
+revisar.txt
+error.txt
+android/key.properties
+**/*.jks
+
+# Las canciones se quedan solo en el computador.
+assets/canciones/*/audio.ogg

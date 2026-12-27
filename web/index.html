@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="Juego de ritmo con musica de Colombia y el mundo.">
+  <meta name="theme-color" content="#0C2B26">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sumerce Tiles">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Sumerce Tiles</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0C2B26; }
+    #inicio { position: fixed; inset: 0; display: grid; place-items: center; }
+    #inicio img { width: 128px; animation: latir 1.2s ease-in-out infinite alternate; }
+    @keyframes latir { to { transform: scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { #inicio img { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="inicio"><img src="icons/Icon-192.png" alt="Cargando Sumerce Tiles"></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('inicio').remove();
+    });
+  </script>
+  <script src="assets/packages/flutter_soloud/web/init_soloud.js" defer></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
