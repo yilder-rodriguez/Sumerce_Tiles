@@ -38,5 +38,85 @@
     "nivel": "duro",
     "dato": "Las calles del Viejo San Juan son famosas por sus adoquines azulados.",
     "foto": "foto.jpg"
+  },
+  {
+    "id": "noicanicula",
+    "titulo": "Noicanicula",
+    "artista": "La Etnnia",
+    "lugar": "Bogotá",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "El santuario de Monserrate queda a más de 3.100 metros de altura.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "la_jarretona",
+    "titulo": "La Jarretona",
+    "artista": "Las Hermanitas Calle",
+    "lugar": "Medellín",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "A Medellín le dicen la Ciudad de la Eterna Primavera.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "la_tengo",
+    "titulo": "La Tengo",
+    "artista": "Omar Geles y Ernesto Mendoza",
+    "lugar": "Valledupar",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "En Valledupar se celebra el Festival de la Leyenda Vallenata.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "las_diabluras",
+    "titulo": "Las Diabluras",
+    "artista": "Jorge Velosa",
+    "lugar": "Boyacá",
+    "categoria": "colombiana",
+    "nivel": "duro",
+    "dato": "La plaza empedrada de Villa de Leyva es una de las más grandes de Colombia.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "nadie_es_eterno",
+    "titulo": "Nadie Es Eterno",
+    "artista": "Darío Gómez",
+    "lugar": "Medellín",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "En agosto, los silleteros desfilan con flores en la Feria de las Flores.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "rojo_vivo",
+    "titulo": "Rojo Vivo",
+    "artista": "Octavio Mesa",
+    "lugar": "Medellín",
+    "categoria": "colombiana",
+    "nivel": "normal",
+    "dato": "El metro de Medellín fue el primero de Colombia.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "el_dia_que_me_quieras",
+    "titulo": "El Día Que Me Quieras",
+    "artista": "Abelardo de la Espriella",
+    "lugar": "Buenos Aires",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "Este clásico lo compusieron Carlos Gardel y Alfredo Le Pera en los años treinta.",
+    "foto": "foto.jpg"
+  },
+  {
+    "id": "solo_tu",
+    "titulo": "Solo Tú",
+    "artista": "Abelardo de la Espriella",
+    "lugar": "Bogotá",
+    "categoria": "colombiana",
+    "nivel": "suave",
+    "dato": "La Candelaria es el centro histórico de Bogotá.",
+    "foto": "foto.jpg"
   }
 ]

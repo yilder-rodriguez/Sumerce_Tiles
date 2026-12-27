@@ -12,7 +12,7 @@ import '../datos/repositorio_fichas.dart';
 import '../dominio/ficha.dart';
 import '../dominio/motor_juego.dart';
 
-enum FaseJuego { cargando, error, conteo, jugando, pausa, perdida, ganada }
+enum FaseJuego { cargando, error, conteo, jugando, pausa, perdida }
 
 /// Une las reglas, el sonido y la pantalla durante una partida.
 class JuegoControlador extends ChangeNotifier {
@@ -141,9 +141,28 @@ class JuegoControlador extends ChangeNotifier {
   void avanzar(double segundos) {
     if (_fase != FaseJuego.jugando) return;
     _reloj.avanzar(segundos, _audio.posicion);
-    tiempo.value = _reloj.tiempo - _ajustes.actuales.retrasoMs / 1000;
+    // El retraso es de reloj real: en la cancion pesa mas si va mas rapida.
+    final retraso = _ajustes.actuales.retrasoMs / 1000 * _reloj.velocidad;
+    tiempo.value = _reloj.tiempo - retraso;
     _motor.avanzar(tiempo.value);
     _revisarFinal();
+    if (_fase == FaseJuego.jugando && _motor.terminoVuelta(tiempo.value)) {
+      _empezarVuelta();
+    }
+  }
+
+  /// La cancion se acabo: suena otra vez desde el principio y mas rapida.
+  void _empezarVuelta() {
+    _motor.empezarVuelta();
+    _instantes.clear();
+    _reloj = RelojCancion()..velocidad = _motor.velocidad;
+    tiempo.value = 0;
+    unawaited(_audio.detenerCancion());
+    _audio
+      ..iniciarCancion(volumen: _ajustes.actuales.volumenMusica)
+      ..cambiarVelocidad(_motor.velocidad);
+    _mensaje = '¡Vuelta ${_motor.vuelta + 1}, más rápido!';
+    notifyListeners();
   }
 
   void tocar(int carril) {
@@ -194,16 +213,18 @@ class JuegoControlador extends ChangeNotifier {
 
   void _revisarFinal() {
     if (_motor.estado == EstadoPartida.jugando) return;
-    final gano = _motor.estado == EstadoPartida.ganada;
     unawaited(_audio.detenerCancion());
-    if (!gano && _ajustes.actuales.vibracion) {
+    if (_ajustes.actuales.vibracion) {
       unawaited(HapticFeedback.heavyImpact());
     }
     _nuevoRecord = _progreso.registrar(
       cancion.id,
-      RecordCancion(puntos: _motor.puntaje, estrellas: _motor.estrellas),
+      RecordCancion(
+        puntos: _motor.puntaje,
+        estrellas: _motor.estrellasGanadas,
+      ),
     );
-    _cambiarFase(gano ? FaseJuego.ganada : FaseJuego.perdida);
+    _cambiarFase(FaseJuego.perdida);
   }
 
   void _cambiarFase(FaseJuego fase) {

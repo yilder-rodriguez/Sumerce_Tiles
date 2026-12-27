@@ -25,11 +25,10 @@ class CapaResultado extends StatelessWidget {
     final motor = controlador.motor;
     final cancion = controlador.cancion;
     final insignia = Insignia.paraPuntos(motor.puntaje);
-    final gano = controlador.fase == FaseJuego.ganada;
     return Velo(
       children: [
         Text(
-          gano ? '¡Qué berraquera!' : '¡Paila!',
+          motor.vuelta > 0 ? '¡Qué berraquera!' : '¡Paila!',
           textAlign: TextAlign.center,
           style: estiloTitulo(48, color: Colors.white),
         ),
@@ -58,7 +57,7 @@ class CapaResultado extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Estrellas(
-          ganadas: motor.estrellas,
+          ganadas: motor.estrellasGanadas,
           color: ColoresApp.amarillo,
           tamano: 48,
         ),

@@ -1,13 +1,14 @@
 import '../../../nucleo/constantes.dart';
 import 'ficha.dart';
 
-enum EstadoPartida { jugando, perdida, ganada }
+enum EstadoPartida { jugando, perdida }
 
 enum ResultadoToque { ignorado, perfecto, bien, fallo }
 
 /// Reglas del juego. No sabe de pantallas ni de sonido.
 ///
-/// Se pierde al tocar otro carril o al dejar pasar una ficha.
+/// La cancion se repite sin fin, cada vez mas rapida. Se pierde al tocar otro
+/// carril o al dejar pasar una ficha.
 class MotorJuego {
   MotorJuego({required this.fichas, required this.tiempoVisible})
       : _maximo = fichas.fold(0, (suma, f) => suma + _valorCompleto(f));
@@ -17,6 +18,7 @@ class MotorJuego {
   final double _maximo;
 
   EstadoPartida _estado = EstadoPartida.jugando;
+  int _vuelta = 0;
   int _siguiente = 0;
   int _racha = 0;
   double _acumulado = 0;
@@ -27,17 +29,41 @@ class MotorJuego {
   /// Posicion de la ficha que toca ahora.
   int get siguiente => _siguiente;
   int get racha => _racha;
+
+  /// Veces que ya se completo la cancion.
+  int get vuelta => _vuelta;
   Ficha? get sostenida => _sostenida;
 
   double get avance => fichas.isEmpty ? 0 : _siguiente / fichas.length;
+
+  /// Estrellas de esta vuelta: vuelven a cero cuando la cancion se repite.
   int get estrellas => (avance * estrellasMaximas).floor();
 
-  /// Todas las canciones valen lo mismo, sin importar cuantas fichas tengan.
+  /// Estrellas de la partida: con una vuelta completa ya son todas.
+  int get estrellasGanadas => _vuelta > 0 ? estrellasMaximas : estrellas;
+
+  /// Cada vuelta vale lo mismo en todas las canciones, y se van sumando.
   int get puntaje {
-    return _maximo == 0 ? 0 : (_acumulado / _maximo * puntajeMaximo).round();
+    return _maximo == 0 ? 0 : (_acumulado / _maximo * puntosPorVuelta).round();
   }
 
-  double get velocidad => 1 + aumentoPorEstrella * estrellas;
+  double get velocidad {
+    return 1 + aumentoPorEstrella * (_vuelta * estrellasMaximas + estrellas);
+  }
+
+  /// Dice si ya se toco todo y paso el descanso antes de repetir.
+  bool terminoVuelta(double tiempo) {
+    return fichas.isNotEmpty &&
+        _siguiente == fichas.length &&
+        _sostenida == null &&
+        tiempo >= fichas.last.fin + descansoVuelta;
+  }
+
+  /// Vuelve a la primera ficha sin perder el puntaje ni la racha.
+  void empezarVuelta() {
+    _vuelta++;
+    _siguiente = 0;
+  }
 
   static double _valorCompleto(Ficha ficha) {
     return ficha.esLarga ? 1 + valorSostenida : 1;
@@ -48,10 +74,7 @@ class MotorJuego {
     if (_estado != EstadoPartida.jugando) return;
     final sostenida = _sostenida;
     if (sostenida != null && tiempo >= sostenida.fin) soltar(sostenida.fin);
-    if (_siguiente == fichas.length) {
-      if (_sostenida == null) _estado = EstadoPartida.ganada;
-      return;
-    }
+    if (_siguiente == fichas.length) return;
     final limite = fichas[_siguiente].tiempo + tiempoVisible * .3;
     if (tiempo > limite) _estado = EstadoPartida.perdida;
   }

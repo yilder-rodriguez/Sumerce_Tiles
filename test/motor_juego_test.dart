@@ -13,7 +13,7 @@ void main() {
     Ficha(tiempo: 3, carril: 2),
   ];
 
-  test('tocar todo perfecto gana con el puntaje maximo', () {
+  test('tocar todo perfecto completa la vuelta', () {
     final motor = crear(tres);
     for (final ficha in tres) {
       expect(
@@ -22,9 +22,27 @@ void main() {
       );
     }
     motor.avanzar(3);
-    expect(motor.estado, EstadoPartida.ganada);
+    expect(motor.terminoVuelta(3), isFalse);
+    expect(motor.terminoVuelta(3.5), isTrue);
     expect(motor.puntaje, 3000);
     expect(motor.estrellas, 3);
+  });
+
+  test('la cancion se repite mas rapida y el puntaje sigue subiendo', () {
+    final motor = crear(tres);
+    var anterior = motor.velocidad;
+    for (var vuelta = 1; vuelta <= 5; vuelta++) {
+      for (final ficha in tres) {
+        motor.tocar(ficha.carril, ficha.tiempo);
+      }
+      motor.empezarVuelta();
+      expect(motor.puntaje, 3000 * vuelta);
+      expect(motor.velocidad, greaterThan(anterior));
+      anterior = motor.velocidad;
+    }
+    expect(motor.estrellas, 0);
+    expect(motor.estrellasGanadas, 3);
+    expect(motor.estado, EstadoPartida.jugando);
   });
 
   test('tocar otro carril pierde y conserva el puntaje', () {
@@ -61,6 +79,6 @@ void main() {
       ..avanzar(2);
     expect(corta.puntaje, 2000);
     expect(completa.puntaje, 3000);
-    expect(completa.estado, EstadoPartida.ganada);
+    expect(completa.terminoVuelta(2.5), isTrue);
   });
 }

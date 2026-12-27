@@ -5,7 +5,8 @@ const double anchoMaximoApp = 480;
 
 // Juego
 const int cantidadCarriles = 4;
-const int puntajeMaximo = 3000;
+/// Puntos que da una vuelta perfecta. El puntaje total no tiene limite.
+const int puntosPorVuelta = 3000;
 const int estrellasMaximas = 3;
 
 /// Que tan cerca del segundo exacto cuenta como perfecto.
@@ -17,8 +18,11 @@ const double valorBien = 0.6;
 /// Extra por mantener completa una ficha larga.
 const double valorSostenida = 0.5;
 
-/// Cuanto se acelera la cancion por cada estrella.
+/// Cuanto se acelera la cancion por cada estrella. Se acumula entre vueltas.
 const double aumentoPorEstrella = 0.08;
+
+/// Segundos entre la ultima ficha y la vuelta siguiente.
+const double descansoVuelta = 0.4;
 
 /// Altura de la linea de toque, como parte de la pantalla.
 const double alturaLinea = 0.74;

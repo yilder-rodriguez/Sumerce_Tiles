@@ -32,6 +32,7 @@ class ServicioAudioSoloud implements ServicioAudio {
 
   AudioSource? _cancion;
   SoundHandle? _sonando;
+  double _velocidad = 1;
   Future<void>? _preparacion;
 
   @override
@@ -73,6 +74,7 @@ class ServicioAudioSoloud implements ServicioAudio {
     final sonando = _motor.play(cancion, volume: volumen);
     _motor.setProtectVoice(sonando, true);
     _sonando = sonando;
+    _velocidad = 1;
   }
 
   @override
@@ -83,6 +85,7 @@ class ServicioAudioSoloud implements ServicioAudio {
 
   @override
   void cambiarVelocidad(double velocidad) {
+    _velocidad = velocidad;
     _conCancion((s) => _motor.setRelativePlaySpeed(s, velocidad));
   }
 
@@ -101,7 +104,7 @@ class ServicioAudioSoloud implements ServicioAudio {
     if (sonando == null || !_motor.getIsValidVoiceHandle(sonando)) return 0;
     final leido = _motor.getPosition(sonando).inMicroseconds / 1e6;
     // Lo que ya se leyo pero todavia no ha sonado.
-    return leido - _buffer / _muestrasPorSegundo;
+    return leido - _buffer / _muestrasPorSegundo * _velocidad;
   }
 
   @override

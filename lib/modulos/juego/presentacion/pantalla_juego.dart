@@ -218,7 +218,7 @@ class _PantallaJuegoState extends State<PantallaJuego>
             alSalir: _salir,
           ),
         ],
-      FaseJuego.perdida || FaseJuego.ganada => [
+      FaseJuego.perdida => [
           CapaResultado(
             controlador: _controlador,
             alRepetir: () => unawaited(_controlador.repetir()),
